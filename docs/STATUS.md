@@ -22,11 +22,11 @@ M1–M5 are **done and verified**. The API works end to end, the screenshots exi
 - **Re-audit 2026-11-27:** 30/30 static requirement checks pass (Express 5 · dev script · no DB/front-end deps · boot order · 4-parameter handler last · auto id · `router.route()` · route ordering · async 404 · 201 · bonus routes · README · valid Postman JSON), on top of the 66/66 runtime run and the fresh-clone test.
 
 **Next step**
-1. **Rehearse the demo ×3** with Part 4 of `docs/study-guide.pdf` (or `docs/03` §6) — timer, all three errors, the `index.js` order explanation.
-2. **Drills:** the 55 Q&A answers (study guide Part 7) and the 40-question understanding drill (`docs/05` §6) — out loud. The id-gap questions are 53–55.
-3. **Submit** the zip or a public repo link, before the deadline.
+1. **Submit** — the repo is pushed (`https://github.com/iscode34/RESTAPI-with-ExpressJS-library-`, public, `main`, 58 entries, 19 screenshots) and the zip is built. Hand in the link **and** the zip if the submission channel allows both (the zip carries the required `midterm-<nim>-<name>` folder name; the repo name does not). Then set L5.
+2. **Rehearse the demo ×3** with Part 4 of `docs/study-guide.pdf` (or `docs/03` §6) — timer, all three errors, the `index.js` order explanation.
+3. **Drills:** the 55 Q&A answers (study guide Part 7) and the 40-question understanding drill (`docs/05` §6) — out loud. The id-gap questions are 53–55.
 
-Done already: 14 required + 4 bonus screenshots verified, fresh-clone test (Run V2), 66/66 API run (V1), collection run (V3), zip built and inspected.
+Done already: 14 required + 4 bonus screenshots verified, fresh-clone test (Run V2 + final zip), 66/66 API run (V1), collection run (V3), GitHub push (2026-11-27), zip built and inspected, README verified live on GitHub.
 **Id fix (2026-11-27):** `nextId()` recomputed `max(id)+1`, which recycled the highest id after a delete. Now a monotonic counter — ids are never reused, only skipped. Re-verified 66/66; see `docs/decisions/004` and Run V5 in `docs/VERIFICATION.md`.
 
 **Blockers / decisions needed**
