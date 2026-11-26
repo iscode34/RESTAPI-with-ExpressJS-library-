@@ -1,0 +1,27 @@
+{
+  "name": "midterm-20250040225-mohammad-istahad-alam-chowdhury",
+  "version": "1.0.0",
+  "description": "Library REST API - Midterm Project ExpressJS (Node.js + Express 5, in-memory data)",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js"
+  },
+  "keywords": [
+    "express",
+    "rest-api",
+    "midterm"
+  ],
+  "author": "Mohammad Istahad Alam Chowdhury (20250040225)",
+  "license": "MIT",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

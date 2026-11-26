@@ -1,0 +1,153 @@
+{
+  "info": {
+    "name": "Library REST API - Midterm (Mohammad Istahad Alam Chowdhury)",
+    "description": "All requests from docs/02 section 15. Import this file + the environment file, then take one screenshot per request for the screenshots/ folder (docs/03 section 5).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "token", "value": "library-secret-2026" }
+  ],
+  "item": [
+    {
+      "name": "01-GET-root-200",
+      "request": { "method": "GET", "url": "{{baseUrl}}/" }
+    },
+    {
+      "name": "books",
+      "item": [
+        {
+          "name": "02-GET-books-200",
+          "request": { "method": "GET", "url": "{{baseUrl}}/books" }
+        },
+        {
+          "name": "03-GET-books-1-200",
+          "request": { "method": "GET", "url": "{{baseUrl}}/books/1" }
+        },
+        {
+          "name": "04-GET-books-99-404",
+          "request": { "method": "GET", "url": "{{baseUrl}}/books/99" }
+        },
+        {
+          "name": "05-POST-books-201",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Bumi Manusia\",\n  \"author\": \"Pramoedya Ananta Toer\",\n  \"year\": 1980,\n  \"category\": \"Novel\",\n  \"available\": true\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/books"
+          }
+        },
+        {
+          "name": "06-POST-books-400",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/books"
+          }
+        },
+        {
+          "name": "07-PUT-books-2-200",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"available\": true\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/books/2"
+          }
+        },
+        {
+          "name": "08-PUT-books-999-404",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"available\": true\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/books/999"
+          }
+        },
+        {
+          "name": "09-DELETE-books-6-200",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "x-api-key", "value": "{{token}}" }],
+            "url": "{{baseUrl}}/books/6"
+          }
+        },
+        {
+          "name": "10-DELETE-books-5-401",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/books/5" }
+        },
+        {
+          "name": "11-GET-books-category-200",
+          "request": { "method": "GET", "url": "{{baseUrl}}/books/category" }
+        },
+        {
+          "name": "12-GET-books-category-novel-200",
+          "request": { "method": "GET", "url": "{{baseUrl}}/books/category/Novel" }
+        },
+        {
+          "name": "15-GET-books-search-title-200",
+          "request": { "method": "GET", "url": "{{baseUrl}}/books/search?title=laskar" }
+        },
+        {
+          "name": "16-GET-books-search-empty-400",
+          "request": { "method": "GET", "url": "{{baseUrl}}/books/search" }
+        }
+      ]
+    },
+    {
+      "name": "files-and-404",
+      "item": [
+        {
+          "name": "13-GET-files-wildcard-200",
+          "request": { "method": "GET", "url": "{{baseUrl}}/files/docs/2026/report.pdf" }
+        },
+        {
+          "name": "14-GET-unknown-url-404",
+          "request": { "method": "GET", "url": "{{baseUrl}}/nope" }
+        }
+      ]
+    },
+    {
+      "name": "authors-bonus",
+      "item": [
+        {
+          "name": "17-GET-authors-200",
+          "request": { "method": "GET", "url": "{{baseUrl}}/authors" }
+        },
+        {
+          "name": "18-POST-authors-201",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Tere Liye\",\n  \"nationality\": \"Indonesia\",\n  \"birthYear\": 1979,\n  \"active\": true\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/authors"
+          }
+        },
+        {
+          "name": "19-DELETE-authors-1-401",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/authors/1" }
+        }
+      ]
+    }
+  ]
+}
