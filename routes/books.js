@@ -102,7 +102,7 @@ const getBook = async (req, res) => {
 
 // POST /books
 const createBook = (req, res) => {
-  validateBook(req.body);
+  validateBook(req.body || {});
 
   // The id is created here; an `id` sent by the client is ignored on purpose.
   const newBook = {
@@ -126,13 +126,14 @@ const updateBook = (req, res) => {
     throw new AppError(404, 'NOT_FOUND', `Book with id ${req.params.id} not found`);
   }
 
-  validateBook(req.body, { partial: true });
+  const body = req.body || {};   // a request with no body leaves req.body undefined in Express 5
+  validateBook(body, { partial: true });
 
-  if (req.body.title !== undefined) book.title = req.body.title.trim();
-  if (req.body.author !== undefined) book.author = req.body.author.trim();
-  if (req.body.year !== undefined) book.year = req.body.year;
-  if (req.body.category !== undefined) book.category = req.body.category.trim();
-  if (req.body.available !== undefined) book.available = req.body.available;
+  if (body.title !== undefined) book.title = body.title.trim();
+  if (body.author !== undefined) book.author = body.author.trim();
+  if (body.year !== undefined) book.year = body.year;
+  if (body.category !== undefined) book.category = body.category.trim();
+  if (body.available !== undefined) book.available = body.available;
 
   res.status(200).json(book);
 };

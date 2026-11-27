@@ -238,6 +238,41 @@ Recorded in `docs/decisions/004`.
 
 ---
 
+## Run V6 — empty-body bug found and fixed (2026-11-27)
+
+The assignment's self-check says *"`POST` with an empty body returns 400"*. Testing the literal case
+(no body, no `Content-Type`) exposed a real defect:
+
+**Before:**
+```
+POST /books   (no body at all)   -> 500   <- should be 400
+PUT  /books/2 (no body at all)   -> 500   <- should be a no-op 200
+POST /books   (body "{}")        -> 400   correct
+```
+
+Cause: in **Express 5**, `req.body` is `undefined` when no body parser ran (Express 4 defaulted to `{}`).
+`validateBook(undefined)` threw a `TypeError` while reading `body.title`, which the error handler reported as
+`500 INTERNAL_ERROR`. `updateBook` had a second instance of the same problem: after a successful partial
+validation it read `req.body.title` directly.
+
+**Fix:** normalise once per handler — `const body = req.body || {}` — and use `body` for validation and for
+the field assignments. Four call sites total (`createBook`, `updateBook`, `createAuthor`, `updateAuthor`).
+
+**After:**
+```
+POST /books   (no body)          -> 400 VALIDATION_ERROR (all five fields named)
+PUT  /books/2 (no body)          -> 200, item unchanged (a partial update with nothing to change)
+PUT  /books/2 (bad year)         -> 400 VALIDATION_ERROR
+PUT  /books/999 (no body)        -> 404 (the missing item wins over validation)
+POST /authors (no body)          -> 400
+PUT  /authors/3 (no body)        -> 200
+POST /books   (malformed JSON)   -> 400 INVALID_JSON
+```
+
+Full suite re-run after the change: **66 passed, 0 failed**. Recorded in `docs/decisions/005`.
+
+---
+
 ## Not yet verified (do not claim these)
 
 | Item | Why it is open | How it closes |

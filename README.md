@@ -260,6 +260,8 @@ Content-Type: application/json
 
 > The request body has **no `id`**. If a client sends one, it is ignored — the server owns identity.
 > A missing or wrong-typed field returns `400 VALIDATION_ERROR` and the message names every bad field.
+> A `POST` with **no body at all** also returns `400`: in Express 5 `req.body` is `undefined` when no body
+> parser ran, so the handler normalises it to `{}` and validation reports the missing fields instead of a 500.
 
 ### 7.5 `PUT /books/:id` — update
 

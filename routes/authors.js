@@ -81,7 +81,7 @@ const getAuthor = async (req, res) => {
 };
 
 const createAuthor = (req, res) => {
-  validateAuthor(req.body);
+  validateAuthor(req.body || {});
 
   const newAuthor = {
     id: nextId(),
@@ -102,12 +102,13 @@ const updateAuthor = (req, res) => {
     throw new AppError(404, 'NOT_FOUND', `Author with id ${req.params.id} not found`);
   }
 
-  validateAuthor(req.body, { partial: true });
+  const body = req.body || {};   // a request with no body leaves req.body undefined in Express 5
+  validateAuthor(body, { partial: true });
 
-  if (req.body.name !== undefined) author.name = req.body.name.trim();
-  if (req.body.nationality !== undefined) author.nationality = req.body.nationality.trim();
-  if (req.body.birthYear !== undefined) author.birthYear = req.body.birthYear;
-  if (req.body.active !== undefined) author.active = req.body.active;
+  if (body.name !== undefined) author.name = body.name.trim();
+  if (body.nationality !== undefined) author.nationality = body.nationality.trim();
+  if (body.birthYear !== undefined) author.birthYear = body.birthYear;
+  if (body.active !== undefined) author.active = body.active;
 
   res.status(200).json(author);
 };
